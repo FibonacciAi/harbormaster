@@ -1,0 +1,20 @@
+{
+  "name": "harbormaster",
+  "interface": {
+    "displayName": "Harbormaster"
+  },
+  "plugins": [
+    {
+      "name": "harbormaster",
+      "source": {
+        "source": "local",
+        "path": "./plugins/harbormaster"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

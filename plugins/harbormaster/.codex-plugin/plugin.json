@@ -1,0 +1,23 @@
+{
+  "name": "harbormaster",
+  "version": "0.1.0",
+  "description": "See who owns every local port, prevent collisions, and free exactly one process safely.",
+  "author": {
+    "name": "FibonacciAi"
+  },
+  "keywords": ["ports", "localhost", "developer-tools", "processes", "diagnostics"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Harbormaster",
+    "shortDescription": "The anti-killall for local development.",
+    "longDescription": "Harbormaster maps listening ports to their owning projects, flags reservation collisions, records vanished services, and frees one explicitly chosen process without torching the rest of your development environment.",
+    "developerName": "FibonacciAi",
+    "category": "Developer Tools",
+    "capabilities": ["Local inspection", "Interactive process control"],
+    "defaultPrompt": [
+      "Show me what is using my local ports.",
+      "Who owns port 3000?",
+      "Why did my dev server disappear?"
+    ]
+  }
+}
