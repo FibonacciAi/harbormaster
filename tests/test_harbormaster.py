@@ -108,6 +108,39 @@ class SafeJsonTests(unittest.TestCase):
         self.assertNotIn("secret", output.getvalue())
 
 
+class ProcessControlTests(unittest.TestCase):
+    def test_yes_never_bypasses_system_process_guard(self):
+        holder = {
+            "port": 3000,
+            "pid": 42,
+            "command": "sharingd",
+            "kind": "system",
+            "is_self": False,
+        }
+        with patch.object(harbormaster, "find_on_port", return_value=[holder]), patch.object(
+            harbormaster, "kill_pid"
+        ) as kill:
+            ok, results = harbormaster.free_port(3000, assume_yes=True)
+        self.assertFalse(ok)
+        self.assertEqual("system process, not killed", results[0]["msg"])
+        kill.assert_not_called()
+
+    def test_multiple_process_holders_fail_closed_even_with_force(self):
+        holders = [
+            {"port": 3000, "pid": 41, "command": "node", "kind": "dev", "is_self": False},
+            {"port": 3000, "pid": 42, "command": "node", "kind": "dev", "is_self": False},
+        ]
+        with patch.object(harbormaster, "find_on_port", return_value=holders), patch.object(
+            harbormaster, "kill_pid"
+        ) as kill:
+            ok, results = harbormaster.free_port(
+                3000, assume_yes=True, force=True
+            )
+        self.assertFalse(ok)
+        self.assertIn("2 process holders", results[0]["msg"])
+        kill.assert_not_called()
+
+
 class StorageTests(unittest.TestCase):
     def test_reservations_remain_local_and_round_trip(self):
         with tempfile.TemporaryDirectory() as temporary:

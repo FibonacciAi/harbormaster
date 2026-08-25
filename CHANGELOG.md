@@ -1,0 +1,20 @@
+# Changelog
+
+All notable changes to Harbormaster are documented here.
+
+## 0.1.0 — 2026-08-25
+
+First public release.
+
+### Included
+
+- Standalone Codex plugin with a capability-scoped Harbormaster skill.
+- Native macOS listener and process attribution using `lsof`, `ps`, and launchd evidence.
+- Optional `psutil` fallback for Linux.
+- Agent-safe `who PORT --json --safe` output.
+- Port reservations with explicit collision detection.
+- Local append-only flight recorder for appearances, disappearances, and stops.
+- One-port process control with owner and system-service guards.
+- Fail-closed handling for ports held by more than one process.
+- Optional loopback dashboard.
+- Direct `bin/ports` launcher, public user guide, privacy policy, security policy, and brand system.

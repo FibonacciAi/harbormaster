@@ -804,6 +804,13 @@ def free_port(port, assume_yes=False, force=False, via="cli"):
     holders = find_on_port(port)
     if not holders:
         return False, [{"msg": f"nothing is listening on port {port} — already free ✓"}]
+    if len(holders) != 1:
+        return False, [{
+            "msg": (
+                f"port {port} has {len(holders)} process holders — refusing a broad stop; "
+                "inspect each PID separately"
+            )
+        }]
 
     results = []
     for h in holders:
@@ -812,18 +819,20 @@ def free_port(port, assume_yes=False, force=False, via="cli"):
                             "ok": False, "msg": "that's Harbormaster's own dashboard — left alone"})
             continue
 
+        if h["kind"] == "system" and not force:
+            if via == "cli":
+                print(C.paint(f"  ⚠ '{h['command']}' looks like a system process. "
+                              f"Re-run with --force if you really mean it.", C.YELLOW))
+            results.append({"port": port, "pid": h["pid"], "ok": False,
+                            "msg": "system process, not killed"})
+            continue
+
         if not assume_yes and via == "cli":
             _print_kill_preview(h)
             ans = input(C.paint("  Free this port? [y/N] ", C.BOLD)).strip().lower()
             if ans not in ("y", "yes"):
                 results.append({"port": port, "pid": h["pid"], "ok": False, "msg": "skipped"})
                 continue
-
-        if h["kind"] == "system" and not force and not assume_yes:
-            print(C.paint(f"  ⚠ '{h['command']}' looks like a system process. "
-                          f"Re-run with --force if you really mean it.", C.YELLOW))
-            results.append({"port": port, "pid": h["pid"], "ok": False, "msg": "system process, not killed"})
-            continue
 
         ok, msg = kill_pid(h["pid"], force=force)
         if ok:

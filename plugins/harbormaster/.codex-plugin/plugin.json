@@ -1,19 +1,41 @@
 {
   "name": "harbormaster",
   "version": "0.1.0",
-  "description": "See who owns every local port, prevent collisions, and free exactly one process safely.",
+  "description": "Identify local port owners, prevent collisions, and stop one selected process safely.",
   "author": {
-    "name": "FibonacciAi"
+    "name": "FibonacciAi",
+    "url": "https://github.com/FibonacciAi"
   },
-  "keywords": ["ports", "localhost", "developer-tools", "processes", "diagnostics"],
+  "homepage": "https://github.com/FibonacciAi/harbormaster#readme",
+  "repository": "https://github.com/FibonacciAi/harbormaster",
+  "license": "LicenseRef-Harbormaster-1.0",
+  "keywords": [
+    "ports",
+    "localhost",
+    "developer-tools",
+    "processes",
+    "diagnostics",
+    "dev-server"
+  ],
   "skills": "./skills/",
   "interface": {
     "displayName": "Harbormaster",
-    "shortDescription": "The anti-killall for local development.",
-    "longDescription": "Harbormaster maps listening ports to their owning projects, flags reservation collisions, records vanished services, and frees one explicitly chosen process without torching the rest of your development environment.",
+    "shortDescription": "Know what owns every port. Stop exactly one thing.",
+    "longDescription": "Harbormaster maps local listening ports to their processes and projects, flags reservation collisions, records vanished services, and safely stops one explicitly selected process without disrupting the rest of your development environment.",
     "developerName": "FibonacciAi",
     "category": "Developer Tools",
-    "capabilities": ["Local inspection", "Interactive process control"],
+    "capabilities": [
+      "Local port intelligence",
+      "Collision prevention",
+      "Safe process control"
+    ],
+    "websiteURL": "https://github.com/FibonacciAi/harbormaster",
+    "privacyPolicyURL": "https://github.com/FibonacciAi/harbormaster/blob/main/PRIVACY.md",
+    "termsOfServiceURL": "https://github.com/FibonacciAi/harbormaster/blob/main/TERMS.md",
+    "brandColor": "#38D9FF",
+    "composerIcon": "./assets/harbormaster-icon.png",
+    "logo": "./assets/harbormaster-logo.png",
+    "logoDark": "./assets/harbormaster-logo.png",
     "defaultPrompt": [
       "Show me what is using my local ports.",
       "Who owns port 3000?",
