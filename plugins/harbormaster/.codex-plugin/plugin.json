@@ -1,6 +1,6 @@
 {
   "name": "harbormaster",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Identify local port owners, prevent collisions, and stop one selected process safely.",
   "author": {
     "name": "FibonacciAi",
@@ -32,7 +32,7 @@
     "websiteURL": "https://github.com/FibonacciAi/harbormaster",
     "privacyPolicyURL": "https://github.com/FibonacciAi/harbormaster/blob/main/PRIVACY.md",
     "termsOfServiceURL": "https://github.com/FibonacciAi/harbormaster/blob/main/TERMS.md",
-    "brandColor": "#38D9FF",
+    "brandColor": "#007A99",
     "composerIcon": "./assets/harbormaster-icon.png",
     "logo": "./assets/harbormaster-logo.png",
     "logoDark": "./assets/harbormaster-logo.png",

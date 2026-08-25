@@ -2,6 +2,13 @@
 
 All notable changes to Harbormaster are documented here.
 
+## 0.1.1 — 2026-08-25
+
+### Fixed
+
+- Use an accessible dark-cyan directory brand color that meets the public plugin portal's contrast requirement.
+- Add a release test that prevents future brand-color contrast regressions.
+
 ## 0.1.0 — 2026-08-25
 
 First public release.

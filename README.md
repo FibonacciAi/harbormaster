@@ -5,7 +5,7 @@
 
   **Know what owns every local port. Stop exactly one thing.**
 
-  [![Version](https://img.shields.io/badge/version-0.1.0-38D9FF?style=flat-square)](./CHANGELOG.md)
+  [![Version](https://img.shields.io/badge/version-0.1.1-38D9FF?style=flat-square)](./CHANGELOG.md)
   [![Codex plugin](https://img.shields.io/badge/Codex-plugin-07111F?style=flat-square)](https://developers.openai.com/plugins/build/plugins)
   [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-38D9FF?style=flat-square)](https://www.python.org/)
   [![Local first](https://img.shields.io/badge/data-local--only-FFB547?style=flat-square)](./PRIVACY.md)

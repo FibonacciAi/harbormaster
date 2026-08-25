@@ -16,6 +16,7 @@ Harbormaster is the calm control surface for a crowded localhost. It replaces th
 | --- | --- | --- |
 | Midnight | `#07111F` | Primary ground; calm, serious, local infrastructure |
 | Signal cyan | `#38D9FF` | Healthy listeners, routes, navigation, active controls |
+| Directory cyan | `#007A99` | Public-directory brand field where white-background contrast is required |
 | Beacon amber | `#FFB547` | One selected port, one warning, one explicit action |
 | Harbor white | `#F5F8FC` | High-contrast type and precise highlights |
 | Slate | `#7F91A8` | Secondary facts, history, and non-primary labels |
