@@ -2,6 +2,14 @@
 
 All notable changes to Harbormaster are documented here.
 
+## 0.1.2 — 2026-08-25
+
+### Clarified
+
+- Identify Harbormaster as a local Codex capability in public listing copy and starter prompts.
+- Add a mandatory surface gate so hosted ChatGPT and remote sandboxes direct users to local Codex instead of presenting sandbox listeners as the user's computer.
+- Document the local-execution boundary in the README and user guide.
+
 ## 0.1.1 — 2026-08-25
 
 ### Fixed

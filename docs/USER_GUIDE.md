@@ -4,6 +4,8 @@ Harbormaster answers a deceptively important local-development question: **what 
 
 ## 1. Choose your surface
 
+Harbormaster's process inspection runs only in a **local Codex task on the computer being inspected**, or through the direct CLI on that computer. Hosted ChatGPT and Codex cloud run in isolated environments and cannot see your Mac's process table. On those surfaces, Harbormaster explains the boundary and directs you to local Codex instead of scanning the sandbox.
+
 ### Codex plugin
 
 ```bash

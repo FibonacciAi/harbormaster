@@ -1,7 +1,7 @@
 {
   "name": "harbormaster",
-  "version": "0.1.1",
-  "description": "Identify local port owners, prevent collisions, and stop one selected process safely.",
+  "version": "0.1.2",
+  "description": "Inspect local port owners through Codex, prevent collisions, and stop one selected process safely.",
   "author": {
     "name": "FibonacciAi",
     "url": "https://github.com/FibonacciAi"
@@ -20,12 +20,12 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "Harbormaster",
-    "shortDescription": "Know what owns every port. Stop exactly one thing.",
-    "longDescription": "Harbormaster maps local listening ports to their processes and projects, flags reservation collisions, records vanished services, and safely stops one explicitly selected process without disrupting the rest of your development environment.",
+    "shortDescription": "Inspect local ports in Codex",
+    "longDescription": "Harbormaster runs in a local Codex task on the computer you want to inspect. It maps listening ports to their processes and projects, flags reservation collisions, records vanished services, and safely stops one explicitly selected process. Hosted ChatGPT cannot access your computer's process table.",
     "developerName": "FibonacciAi",
     "category": "Developer Tools",
     "capabilities": [
-      "Local port intelligence",
+      "Codex-local port intelligence",
       "Collision prevention",
       "Safe process control"
     ],
@@ -37,9 +37,9 @@
     "logo": "./assets/harbormaster-logo.png",
     "logoDark": "./assets/harbormaster-logo.png",
     "defaultPrompt": [
-      "Show me what is using my local ports.",
-      "Who owns port 3000?",
-      "Why did my dev server disappear?"
+      "In Codex, show me what is using my local ports.",
+      "In Codex, who owns port 3000?",
+      "In Codex, why did my dev server disappear?"
     ]
   }
 }

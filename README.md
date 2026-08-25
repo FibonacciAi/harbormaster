@@ -5,7 +5,7 @@
 
   **Know what owns every local port. Stop exactly one thing.**
 
-  [![Version](https://img.shields.io/badge/version-0.1.1-38D9FF?style=flat-square)](./CHANGELOG.md)
+  [![Version](https://img.shields.io/badge/version-0.1.2-38D9FF?style=flat-square)](./CHANGELOG.md)
   [![Codex plugin](https://img.shields.io/badge/Codex-plugin-07111F?style=flat-square)](https://developers.openai.com/plugins/build/plugins)
   [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-38D9FF?style=flat-square)](https://www.python.org/)
   [![Local first](https://img.shields.io/badge/data-local--only-FFB547?style=flat-square)](./PRIVACY.md)
@@ -15,6 +15,8 @@
 Port conflicts are easy to create and surprisingly dangerous to fix by guessing. Harbormaster maps listening ports to the processes and projects behind them, catches reservation collisions, remembers when services disappear, and frees one explicitly selected process—never the whole harbor.
 
 > **The anti-`killall`.** Evidence first. One target. A receipt afterward.
+
+> **Runs where the ports live.** The plugin inspects the current computer from a local Codex task. Hosted ChatGPT cannot access your Mac's process table and will direct you to open Harbormaster in Codex instead of reporting sandbox ports as local results.
 
 ## What it does
 
@@ -38,9 +40,9 @@ codex plugin add harbormaster@harbormaster
 Start a new Codex task after installation, then try:
 
 ```text
-Show me what is using my local ports.
-Who owns port 3000?
-Why did my dev server disappear?
+In Codex, show me what is using my local ports.
+In Codex, who owns port 3000?
+In Codex, why did my dev server disappear?
 ```
 
 Harbormaster's Codex skill begins with read-only evidence. It will not reserve, unreserve, or stop a process unless the request explicitly calls for that mutation; stopping a process requires a separate confirmation after the owner is shown.

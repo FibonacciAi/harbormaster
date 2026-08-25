@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PLUGIN = ROOT / "plugins" / "harbormaster"
 MANIFEST = PLUGIN / ".codex-plugin" / "plugin.json"
 MARKETPLACE = ROOT / ".agents" / "plugins" / "marketplace.json"
+SKILL = PLUGIN / "skills" / "harbormaster" / "SKILL.md"
 
 
 class ReleasePackageTests(unittest.TestCase):
@@ -18,7 +19,7 @@ class ReleasePackageTests(unittest.TestCase):
         payload = json.loads(MANIFEST.read_text())
 
         self.assertEqual("harbormaster", payload["name"])
-        self.assertEqual("0.1.1", payload["version"])
+        self.assertEqual("0.1.2", payload["version"])
         self.assertEqual("LicenseRef-Harbormaster-1.0", payload["license"])
         self.assertEqual(
             "https://github.com/FibonacciAi/harbormaster",
@@ -27,17 +28,27 @@ class ReleasePackageTests(unittest.TestCase):
 
         interface = payload["interface"]
         self.assertGreaterEqual(self._contrast_against_white(interface["brandColor"]), 2.0)
+        self.assertEqual("Inspect local ports in Codex", interface["shortDescription"])
+        self.assertIn("Hosted ChatGPT", interface["longDescription"])
         for key in ("websiteURL", "privacyPolicyURL", "termsOfServiceURL"):
             self.assertTrue(interface[key].startswith("https://"))
 
         prompts = interface["defaultPrompt"]
         self.assertLessEqual(len(prompts), 3)
         self.assertTrue(all(len(prompt) <= 128 for prompt in prompts))
+        self.assertTrue(all("Codex" in prompt for prompt in prompts))
 
         for key in ("composerIcon", "logo", "logoDark"):
             asset = (PLUGIN / interface[key]).resolve()
             self.assertTrue(asset.is_relative_to(PLUGIN.resolve()))
             self.assertTrue(asset.is_file(), f"missing manifest asset: {asset}")
+
+    def test_skill_routes_hosted_surfaces_to_local_codex(self):
+        skill = SKILL.read_text()
+        self.assertIn("## Surface gate", skill)
+        self.assertIn("Hosted ChatGPT cannot see", skill)
+        self.assertIn("do **not** run the bundled engine", skill)
+        self.assertIn("Never infer that zero sandbox listeners", skill)
 
     @staticmethod
     def _contrast_against_white(hex_color: str) -> float:
