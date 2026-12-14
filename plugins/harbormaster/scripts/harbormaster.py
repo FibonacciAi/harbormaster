@@ -1212,8 +1212,8 @@ def cmd_serve(args):
         print("    pip3 install flask")
         sys.exit(1)
 
-    app = build_dashboard_app(Flask, jsonify, request)
     host = args.host
+    app = build_dashboard_app(Flask, jsonify, request, bind_host=host)
     port = args.port
     url = f"http://{('localhost' if host in ('0.0.0.0', '127.0.0.1') else host)}:{port}"
     print(C.paint(BANNER, C.CYAN, C.BOLD))
@@ -1234,12 +1234,38 @@ def cmd_serve(args):
 # ----------------------------------------------------------------------------
 # Dashboard (Flask) — defined as a builder so Flask import stays optional
 # ----------------------------------------------------------------------------
-def build_dashboard_app(Flask, jsonify, request):
+def build_dashboard_app(Flask, jsonify, request, bind_host="127.0.0.1"):
+    import secrets
     app = Flask(__name__)
+    # Only this page may call the API: a per-run token in a custom header, plus Host and
+    # Origin checks so other web pages (including DNS-rebinding pages) are refused.
+    token = secrets.token_urlsafe(24)
+    allowed_hosts = {"localhost", "127.0.0.1", "[::1]", "::1"}
+    if bind_host not in ("0.0.0.0", "::", ""):
+        allowed_hosts.add(bind_host)
+
+    def _hostname(value):
+        value = (value or "").strip().lower()
+        if value.startswith("["):
+            return value.split("]")[0] + "]"
+        return value.rsplit(":", 1)[0] if value.count(":") == 1 else value
+
+    @app.before_request
+    def guard():
+        host = request.headers.get("Host", "")
+        if _hostname(host) not in allowed_hosts:
+            return jsonify({"ok": False, "error": "host not allowed"}), 403
+        if request.path.startswith("/api/"):
+            origin = request.headers.get("Origin")
+            if origin and origin.rstrip("/").lower() not in (f"http://{host}".lower(), f"https://{host}".lower()):
+                return jsonify({"ok": False, "error": "origin not allowed"}), 403
+            if not secrets.compare_digest(request.headers.get("X-Harbormaster-Token", ""), token):
+                return jsonify({"ok": False, "error": "missing dashboard token"}), 403
+        return None
 
     @app.route("/")
     def index():
-        return DASHBOARD_HTML
+        return DASHBOARD_HTML.replace("__HARBORMASTER_TOKEN__", token)
 
     @app.route("/api/ports")
     def api_ports():
@@ -1250,17 +1276,26 @@ def build_dashboard_app(Flask, jsonify, request):
             home = str(Path.home())
             cwd = l.get("cwd") or ""
             l["cwd_short"] = ("~" + cwd[len(home):]) if cwd.startswith(home) else cwd
+            # Full command lines can carry secrets (tokens in argv); the page never needs them.
+            l.pop("cmdline", None)
+            l.pop("cwd", None)
         return jsonify({"ports": listeners, "ts": now_iso(),
                         "stats": _stats(listeners)})
 
     @app.route("/api/kill", methods=["POST"])
     def api_kill():
-        data = request.get_json(force=True, silent=True) or {}
+        if not request.is_json:
+            return jsonify({"ok": False, "error": "expected JSON"}), 415
+        data = request.get_json(silent=True) or {}
         port = data.get("port")
-        force = bool(data.get("force"))
         if port is None:
             return jsonify({"ok": False, "error": "no port given"}), 400
-        ok, results = free_port(int(port), assume_yes=True, force=force, via="dashboard")
+        try:
+            port = int(port)
+        except (TypeError, ValueError):
+            return jsonify({"ok": False, "error": "bad port"}), 400
+        # The dashboard never overrides the system-process or ownership guards; use the CLI's --force.
+        ok, results = free_port(port, assume_yes=True, force=False, via="dashboard")
         return jsonify({"ok": ok, "results": results})
 
     @app.route("/api/history")
@@ -1425,6 +1460,9 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
 <div class="toast" id="toast"></div>
 
 <script>
+const HM_TOKEN = '__HARBORMASTER_TOKEN__';
+const _fetch = window.fetch.bind(window);
+window.fetch = (u, o = {}) => _fetch(u, {...o, headers: {...(o.headers || {}), 'X-Harbormaster-Token': HM_TOKEN}});
 let PENDING = null;
 let lastPorts = [];
 
